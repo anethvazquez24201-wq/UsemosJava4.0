@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Juego 1 - Encuentra la Moneda</title>
+  <style>
+    body {
+      font-family: 'Times New Roman', Times, serif ;
+      background: #fea9ff;
+      text-align: center;
+      padding: 30px;
+      
+    }
+    .vasos {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 25px 0;
+    }
+    .vaso {
+      width: 90px;
+      height: 110px;
+      background: #9ea7cd;
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    #mensaje {
+      font-size: 20px;
+      font-weight: bold;
+    }
+    button {
+      background-color: paleturquoise;
+      margin-top: 15px;
+      padding: 8px 16px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Encuentra la Moneda</h1>
+  <p>Haz clic en uno de los 3 vasos para descubrir dónde está el premio.</p>
+
+  <div class="vasos">
+    <div class="vaso" onclick="elegirVaso(1, this)">Vaso 1</div>
+    <div class="vaso" onclick="elegirVaso(2, this)">Vaso 2</div>
+    <div class="vaso" onclick="elegirVaso(3, this)">Vaso 3</div>
+  </div>
+
+  <p id="mensaje"></p>
+  <button onclick="reiniciar()">Jugar de nuevo</button>
+
+  <button onclick="anterior()">← Anterior</button>
+  <button onclick="siguiente()">Siguiente →</button>
+
+  <script>
+    let premio = Math.floor(Math.random() * 3) + 1;
+    let terminado = false;
+
+    function elegirVaso(numero, elemento) {
+      if (terminado) return;
+      terminado = true;
+
+      if (numero === premio) {
+        elemento.style.backgroundColor = "#2a9d8f";
+        elemento.innerText = "¡Premio!";
+        document.getElementById("mensaje").innerText = "¡Ganaste! Encontraste el premio.";
+      } else {
+        elemento.style.backgroundColor = "#e63946";
+        elemento.innerText = "Vacío";
+        document.getElementById("mensaje").innerText = "Perdiste. Estaba en el vaso " + premio + ".";
+      }
+    }
+
+    function reiniciar() {
+      premio = Math.floor(Math.random() * 3) + 1;
+      terminado = false;
+      document.getElementById("mensaje").innerText = "";
+
+      const vasos = document.querySelectorAll(".vaso");
+      vasos.forEach((vaso, i) => {
+        vaso.style.backgroundColor = "#4361ee";
+        vaso.innerText = "Vaso " + (i + 1);
+      });
+    }
+
+    function anterior() {
+    window.location.href = "autobio.html";
+    }
+    function siguiente() {
+    window.location.href = "juego2.html";
+    }
+  </script>
+
+</body>
+
+</html>
